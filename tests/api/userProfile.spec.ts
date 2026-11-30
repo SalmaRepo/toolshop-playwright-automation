@@ -56,8 +56,10 @@ test.describe("updating user profile", () => {
   });
 
   //API-USR-02	Update profile data and verify the change	P3	R
-  test('API-USR-02:	Update profile data and verify the change	@P3	@Regression',async ({request})=>{
-    const phoneChange="90876543123";
+  test("API-USR-02:	Update profile data and verify the change	@P3	@Regression", async ({
+    request,
+  }) => {
+    const phoneChange = "90876543123";
     const postRequest = await request.post(`${API_URL}/users/register`, {
       data: data,
     });
@@ -77,29 +79,69 @@ test.describe("updating user profile", () => {
     expect(token).toBeTruthy();
 
     const getUser = await request.patch(`${API_URL}/users/${body.id}`, {
-        data:{
-          phone:phoneChange
-        },
+      data: {
+        phone: phoneChange,
+      },
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
     const getUserResponse = await getUser.json();
-   expect(getUserResponse.success).toBe(true);
+    expect(getUserResponse.success).toBe(true);
 
-   const getUserAfterChange = await request.get(`${API_URL}/users/${body.id}`, {
-      
+    const getUserAfterChange = await request.get(
+      `${API_URL}/users/${body.id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      },
+    );
+
+    const responseAfterChange = await getUserAfterChange.json();
+    expect(responseAfterChange.phone).toBe(phoneChange);
+  });
+
+  test("API-USR-03: A user cannot access another user data (authorisation check) @P1 @R", async ({
+    request,
+  }) => {
+    const userEmail1 = generateUniqueEmail();
+    const userEmail2 = generateUniqueEmail();
+    const userEmails = [userEmail1, userEmail2];
+    const tokens = [];
+    const userIds = [];
+
+    for (let i = 0; i < 2; i++) {
+      const postRequest = await request.post(`${API_URL}/users/register`, {
+        data: {
+          ...data,
+          email: userEmails[i],
+        },
+      });
+
+      const body = await postRequest.json();
+      expect(body.id).toBeTruthy();
+      userIds.push(body.id);
+      const loginResponse = await request.post(`${API_URL}/users/login`, {
+        data: {
+          email: userEmails[i],
+          password: data.password,
+        },
+      });
+
+      const response = await loginResponse.json();
+      expect(response.access_token).toBeTruthy();
+      tokens.push(response.access_token);
+    }
+    expect(tokens).toHaveLength(2);
+    expect(userIds).toHaveLength(2);
+
+    const getUser = await request.get(`${API_URL}/users/${userIds[0]}`, {
       headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${tokens[1]}`,
       },
     });
 
-    const responseAfterChange=await getUserAfterChange.json();
-    expect(responseAfterChange.phone).toBe(phoneChange);
-
-  })
-
-  test('API-USR-03: A user cannot access another user data (authorisation check) @P1	@R',async ({request})=>{
-    
-  })
+    expect(getUser.status()).toBe(404);
+  });
 });
