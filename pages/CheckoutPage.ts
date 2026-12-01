@@ -39,12 +39,6 @@ export class CheckoutPage {
   readonly cardHolderName: Locator;
   readonly giftCardNumber: Locator;
   readonly validationCode: Locator;
-  readonly checkPaymentBtn: Locator;
-  readonly addToCart: CartPage;
-  readonly registerPage: RegisterPage;
-  readonly successMessage: Locator;
-  readonly confrimBtn: Locator;
-  readonly orderConfirmation: Locator;
   readonly monthlyInstallments:Locator;
 
   constructor(page: Page) {
