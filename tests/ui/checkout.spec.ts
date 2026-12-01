@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { CartPage } from "../../pages/CartPage";
 import { CheckoutPage } from "../../pages/CheckoutPage";
-
+import { ProductListingPage } from "../../pages/ProductListingPage";
 test.describe("Checkout", () => {
   const paymentMethods = [
     { label: "Cash on Delivery", value: "cash-on-delivery" },
@@ -17,7 +17,6 @@ test.describe("Checkout", () => {
     const cartPage = new CartPage(page);
     await checkout.registerUser();
     await checkout.addOrders();
-    const ordersCount = await cartPage.itemsCountInCart();
     await checkout.checkoutClick();
     if (await checkout.loggedInMessage.isVisible()) {
       await checkout.billingInCheckout();
