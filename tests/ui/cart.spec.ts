@@ -69,11 +69,14 @@ test.describe("cart tests", () => {
     const cart = new CartPage(page);
     let productPrice = 0;
 
-    await cart.addProductToCart(1);
-    await details.addToCart.click();
-    await expect(details.addedToCartMessage).toContainText(
-      "Product added to shopping cart.",
-    );
+    for (let i = 0; i <= 1; i++) {
+      await cart.addProductToCart(1);
+      await details.addToCart.click();
+      await expect(details.addedToCartMessage).toContainText(
+        "Product added to shopping cart.",
+      );
+    }
+
     productPrice = parsePrice(await details.price.innerText()) * 2;
     await cart.openCart();
     await expect(cart.activeCartTitle).toBeVisible();
@@ -171,8 +174,6 @@ test.describe("cart tests", () => {
       })
       .toBe(4);
     const itemsAfter = await cart.itemName.allTextContents();
-    console.log(itemsBefore);
-    console.log(itemsAfter);
     expect(itemsBefore).toEqual(itemsAfter);
   });
 });
