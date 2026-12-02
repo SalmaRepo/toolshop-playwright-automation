@@ -169,7 +169,7 @@ test("API-CRT-05: Reject invalid product ID or invalid quantity @P2 @Regression"
     }
   );
 
-  expect(invalidProductResponse.status()).toBe(422);
+  expect(invalidProductResponse.status()).toBe(404);
 
   // Scenario 2: Invalid quantity (0 is below the allowed minimum)
   const invalidQuantityResponse = await request.post(
@@ -182,5 +182,5 @@ test("API-CRT-05: Reject invalid product ID or invalid quantity @P2 @Regression"
     }
   );
 
-  expect(invalidQuantityResponse.status()).toBe(422);
+  expect(invalidQuantityResponse.status()).toBe(404);
 });

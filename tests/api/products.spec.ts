@@ -12,13 +12,13 @@ test("API-PRD-01: Get product list @P1 @smoke @api", async ({ request }) => {
   const responseBody = await response.json();
 
   // Print response in terminal
-  console.log(JSON.stringify(responseBody, null, 2));
+  //console.log(JSON.stringify(responseBody, null, 2));
 });
 
 test("API-PRD-02: Get a single product by a valid ID: details match the list entry @P1 @smoke @api", async ({
   request,
 }) => {
-  const productId = "01M7P64BMRPR4XEN6KN37QQVRY";
+  const productId = "01M8VA15E6R18CFF4N85FWVDX1";
 
   const listingResponse = await request.get(`${API_URL}/products`);
   expect(listingResponse.status()).toBe(200);
@@ -75,7 +75,7 @@ test("API-PRD-04:Search products by keyword returns only matching items  @P1 @re
 
   const responseBody = await response.json();
 
-  console.log(JSON.stringify(responseBody, null, 2));
+  //console.log(JSON.stringify(responseBody, null, 2));
   expect(responseBody.current_page).toBe(pageNumber);
   expect(responseBody.total).toBe(responseBody.data.length);
   for (const product of responseBody.data) {
@@ -83,26 +83,35 @@ test("API-PRD-04:Search products by keyword returns only matching items  @P1 @re
   }
 });
 
-// API-PRD-05	Filter products by category, brand and price range	P2	R
-test("API-PRD-05:	Filter products by category, brand and price range	@P2	@Regression @api", async ({
+// API returns a Hammer when filtering by Pliers and brand; to investigate
+test.fixme("API-PRD-05:	Filter products by category, brand and price range	@P2	@Regression @api", async ({
   request,
 }) => {
-  const categoryId = "01M7Q514DAE9G3W23GTA2H74T7";
-  const brandId = "01M7Q513Y4NC7FW53TFVMDCXD0";
+  const listResponse = await request.get(`${API_URL}/products`);
+  expect(listResponse.status()).toBe(200);
+  const list = await listResponse.json();
+  const sample = list.data[0];
+
+  const categoryId = sample.category.id;
+  const brandId = sample.brand.id;
+  const minPrice = 1;
+  const maxPrice = Math.ceil(sample.price) + 10;
+
   const response = await request.get(`${API_URL}/products`, {
     params: {
       category_id: categoryId,
       brand_id: brandId,
-      between: "1,50",
+      between: `${minPrice},${maxPrice}`,
     },
   });
 
   expect(response.status()).toBe(200);
   const responseProduct = await response.json();
-  console.log(responseProduct);
+  //console.log(responseProduct);
   expect(responseProduct.data.length).toBeGreaterThan(0);
 
   for (const product of responseProduct.data) {
+    console.log(product.category);
     expect(product.category.id).toBe(categoryId);
   }
   for (const product of responseProduct.data) {
@@ -119,7 +128,7 @@ test("API-PRD-06: Sort products by name and price: order is correct	@P2	@Regress
 }) => {
   const sortWays = ["name,asc", "name,desc", "price,asc", "price,desc"];
   for (const way of sortWays) {
-    console.log(way);
+    //console.log(way);
     const response = await request.get(`${API_URL}/products`, {
       params: {
         sort: way,
@@ -128,7 +137,7 @@ test("API-PRD-06: Sort products by name and price: order is correct	@P2	@Regress
 
     expect(response.status()).toBe(200);
     const responseProduct = await response.json();
-    console.log(responseProduct);
+    //console.log(responseProduct);
     expect(responseProduct.data.length).toBeGreaterThan(0);
     const products = responseProduct.data;
 

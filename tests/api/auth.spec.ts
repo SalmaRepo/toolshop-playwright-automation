@@ -68,7 +68,7 @@ test.describe("API Authentication Tests", () => {
 
     expect(loginResponse.status()).not.toBe(200);
     const loginbody = await loginResponse.json();
-    console.log(loginbody);
+    //console.log(loginbody);
   });
 
   //API-AUTH-04	Login with missing fields is rejected	P2	R
@@ -83,7 +83,7 @@ test.describe("API Authentication Tests", () => {
     });
 
     expect(loginResponse.status()).toBe(401);
-    console.log(loginResponse.status())
+    //console.log(loginResponse.status())
   })
 
   //API-AUTH-05	A protected endpoint called without a token is rejected	P1	R
@@ -97,7 +97,7 @@ test.describe("API Authentication Tests", () => {
     });
 
     expect(loginResponse.status()).toBe(401);
-    console.log(loginResponse.status())
+    //console.log(loginResponse.status())
   })
 
 });
