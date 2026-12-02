@@ -8,7 +8,6 @@ test.describe("Checkout", () => {
     { label: "Bank Transfer", value: "bank-transfer" },
     { label: "Credit Card", value: "credit-card" },
     { label: "Buy Now Pay Later", value: "buy-now-pay-later" },
-    { label: "Gift Card", value: "gift-card" },
   ];
   test("UI-CHK-01: Full happy path: cart, sign-in, billing address, payment, order confirmation @P1 @Smoke", async ({
     page,

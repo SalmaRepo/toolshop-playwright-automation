@@ -56,6 +56,7 @@ export class CartPage {
     return all > 0 && all === withLink;
   })
   .toBe(true);
+
     const cards = this.list.productCards.filter({
       hasNot: this.list.page.locator("[data-test='out-of-stock']"),
     });
